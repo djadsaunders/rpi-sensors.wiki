@@ -44,7 +44,7 @@ The script then connects to the MQTT broker on the server using the `paho` libra
 
 ### On the server
 
-Mosquitto provides the MQTT broker in this case and needs to be running on the server.
+[Mosquitto](https://mosquitto.org/) provides the MQTT broker in this case and needs to be running on the server.
 
 I have installed Mosquitto as a service, running in the background. Default settings are used but you may find it useful to enable logging. This can be done by editing the conf file (`/etc/mosquitto/mosquito.conf` on Linux) and adding the line `log_type all`.
 
@@ -56,16 +56,12 @@ If logging is enabled, you can view the log file (`/var/log/mosquitto/mosquitto.
 
 Confirming that the MQTT broker is receiving data on the topic `djad_mqtt`.
 
+A Node.JS app attaches as an MQTT client and exposes the URLs `/temp` and '/humidity' on port 9080. Hitting these URLs will return the temperature and humidity values as JSON objects. The script uses the [mqtt](https://www.npmjs.com/package/mqtt) library to connect to the MQTT broker and the [Express](http://expressjs.com/) library to expose the URLs.
 
+The Node.JS script is found in the mosquitto directory. As the Node packages are not included in the source, you will need to call `npm install` in the mosquitto directory to pull in the required packages.
 
-A Node.JS app attaches as an MQTT client and exposes the URL `/temp` on port 9080. Hitting this URL will return the temperature value in a JSON object.
+To run the script call `node main.js`.
 
 ### Visualizing
 
 I have used Node Red to show the value returned by the Node.JS app in a dashboard.
-
-### Questions/To Do
-
-* I cannot remember which server components are running on the command line and which run in Docker. There is a Docker file to run MQTT and the Node.JS app but not sure if it was used in the end.
-* The Node.JS app only seems to read the temperature but this is odd as the dashboard was definitely showing temperature and humidity. Could be that the app is out of date?
-
